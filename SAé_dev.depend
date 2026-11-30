@@ -1,0 +1,19 @@
+# depslib dependency file v1.0
+1795423680 source:z:\prog_c\saé\saé_dev\main.c
+	<stdio.h>
+	<stdlib.h>
+	"type.h"
+	"en_voiture.h"
+
+1795421447 z:\prog_c\saé\saé_dev\type.h
+
+1795422871 z:\prog_c\saé\saé_dev\en_voiture.h
+	<stdlib.h>
+	<stdio.h>
+
+1795423724 source:z:\prog_c\saé\saé_dev\en_voiture.c
+	"type.h"
+	"en_voiture.h"
+	<stdio.h>
+	<stdlib.h>
+
