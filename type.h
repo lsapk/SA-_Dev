@@ -1,10 +1,16 @@
 #ifndef TYPE_H_INCLUDED
 #define TYPE_H_INCLUDED
 
- /*typedef struct {
-    int numTrain[10], voie[10], retard[10], heure_depart[10];
-    char type[10], destination[10];
-} FILE ;
-*/
+typedef struct{
+    int id, voiture;
+    char nom[50];
+    double prix;
+} Voyageur;
+
+ typedef struct {
+    int numTrain, voie, retard, heure_depart;
+    char type[50], destination[50];
+    Voyageur tab[85];
+}  Train;
 
 #endif // TYPE_H_INCLUDED

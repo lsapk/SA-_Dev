@@ -4,8 +4,9 @@
 #include <stdio.h>
 
 
-void affiche_train(FILE* f);
-void extraire_chaine(FILE* f, char* donnee);
+void importer(FILE* f, Train tab[]);
+void extraire_chaine(FILE*, char*, char);
+
 
 #endif // EN_VOITURE_H_INCLUDED
 
