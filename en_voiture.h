@@ -4,8 +4,12 @@
 #include <stdio.h>
 #include "type.h"
 
-int extraire_chaine(FILE *f, char champ[]);
-int importer(FILE *f, Train tab[], int capacite);
+/* Q3 - Le separateur depend du champ qu'on lit. */
+int extraire_chaine(FILE *f, char champ[], char separateur);
+int importer_train(FILE *f, Train tab[], int capacite);
 void afficher_trains(Train tab[], int nbTrains);
+void affichage_infos_train(int num, Train tab[], int nbtrain);
+int importer_voyageur(FILE *f, Voyageur tab[], int capacite, int fin);
+
 
 #endif

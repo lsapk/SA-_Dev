@@ -15,8 +15,7 @@ int main(void)
         printf("Impossible d'ouvrir %s.\n", TEST);
         return EXIT_FAILURE;
     }
-
-    int nbTrains = importer(f, tab, MAX_TRAINS);
+    int nbTrains = importer_train(f, tab, MAX_TRAINS);
     fclose(f);
 
     if (nbTrains == 0) {
@@ -24,6 +23,13 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    afficher_trains(tab, nbTrains);
+    /* Q3 - Chaque train contient deja ses voyageurs. */
+    int numtrain;
+    printf("Numtrain : ");
+    if (scanf("%d", &numtrain) != 1) {
+        printf("Entrez un numero valide.\n");
+        return EXIT_FAILURE;
+    }
+    affichage_infos_train(numtrain, tab, nbTrains);
     return EXIT_SUCCESS;
 }
