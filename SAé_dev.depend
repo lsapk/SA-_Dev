@@ -35,3 +35,20 @@
 	"type.h"
 	"en_voiture.h"
 
+1796804611 source:c:\users\lsatt\desktop\iut lyon 1\saé\en_voiture.c
+	<stdio.h>
+	<stdlib.h>
+	"en_voiture.h"
+
+1796803601 c:\users\lsatt\desktop\iut lyon 1\saé\en_voiture.h
+	<stdio.h>
+	"type.h"
+
+1796803601 c:\users\lsatt\desktop\iut lyon 1\saé\type.h
+
+1796803601 source:c:\users\lsatt\desktop\iut lyon 1\saé\main.c
+	<stdio.h>
+	<stdlib.h>
+	"type.h"
+	"en_voiture.h"
+

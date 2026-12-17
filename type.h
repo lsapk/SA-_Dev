@@ -1,6 +1,8 @@
 #ifndef TYPE_H_INCLUDED
 #define TYPE_H_INCLUDED
 
+#define TAILLE_CHAMP 50
+
 typedef struct{
     int id, voiture;
     char nom[50];
@@ -9,7 +11,7 @@ typedef struct{
 
  typedef struct {
     int numTrain, voie, retard, heure_depart;
-    char type[50], destination[50];
+    char type[TAILLE_CHAMP], destination[TAILLE_CHAMP];
     Voyageur tab[85];
 }  Train;
 

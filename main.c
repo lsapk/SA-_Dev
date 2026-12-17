@@ -4,19 +4,26 @@
 #include "en_voiture.h"
 
 #define TEST "trains_1000_voies_10.csv"
+#define MAX_TRAINS 1000
 
+Train tab[MAX_TRAINS];
 
-int main()
+int main(void)
 {
-    Train tab[1000];
-    FILE* f = fopen(TEST, "r");
-    if(f == NULL){
-        perror("Echec de l'ouverturre du fichier");
-        exit(EXIT_FAILURE);
+    FILE *f = fopen(TEST, "r");
+    if (f == NULL) {
+        printf("Impossible d'ouvrir %s.\n", TEST);
+        return EXIT_FAILURE;
     }
 
-    importer(f,tab);
-    printf("%s", tab[1].destination);
+    int nbTrains = importer(f, tab, MAX_TRAINS);
     fclose(f);
-    return 0;
+
+    if (nbTrains == 0) {
+        printf("Aucun train lu dans %s.\n", TEST);
+        return EXIT_FAILURE;
+    }
+
+    afficher_trains(tab, nbTrains);
+    return EXIT_SUCCESS;
 }
