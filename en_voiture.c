@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h> /* Q3 - strcmp compare les noms. */
+#include <string.h>
 #include "en_voiture.h"
 
 int extraire_chaine(FILE *f, char champ[], char separateur)
@@ -43,7 +43,6 @@ int importer_train(FILE *f, Train tab[], int capacite)
             fin = extraire_chaine(f, champ, ',');
             tab[i].retard = atoi(champ);
 
-            /* Q3 - Lire les voyageurs avant de passer au train suivant. */
             tab[i].nbVoyageurs = importer_voyageur(f, tab[i].tab, MAX_VOYAGEURS, fin);
             i++;
         }
@@ -52,13 +51,11 @@ int importer_train(FILE *f, Train tab[], int capacite)
     return i;
 }
 
-/* Q3 - Lit les voyageurs du train dont on vient de lire le retard. */
 int importer_voyageur(FILE *f, Voyageur vtab[], int capacite, int fin)
 {
     int j = 0;
     char champ[TAILLE_CHAMP];
 
-    /* Une virgule annonce un voyageur. Les ':' separent ses champs. */
     while (fin == ',' && j < capacite) {
         fin = extraire_chaine(f, champ, ':');
         if (fin != ':') {
@@ -77,7 +74,6 @@ int importer_voyageur(FILE *f, Voyageur vtab[], int capacite, int fin)
         }
         vtab[j].voiture = atoi(champ);
 
-        /* Le prix termine le voyageur. On garde -1 si le prix est vide. */
         fin = extraire_chaine(f, champ, ',');
         if (champ[0] == '\0') {
             vtab[j].prix = -1;
@@ -91,10 +87,10 @@ int importer_voyageur(FILE *f, Voyageur vtab[], int capacite, int fin)
 }
 void afficher_trains(Train tab[], int nbTrains)
 {
-    printf("Numero | Type | Destination | Voie | Depart prevu | Etat\n");
+    printf("Numero - Type - Destination - Voie - Depart prevu - Etat\n");
 
     for (int i = 0; i < nbTrains; i++) {
-        printf("%d | %s | %s | ", tab[i].numTrain, tab[i].type, tab[i].destination);
+        printf("%d - %s - %s - ", tab[i].numTrain, tab[i].type, tab[i].destination);
 
         if (tab[i].voie == 0) {
             printf("Non attribuee");
@@ -104,7 +100,15 @@ void afficher_trains(Train tab[], int nbTrains)
 
         int heures = tab[i].heure_depart / 100;
         int minutes = tab[i].heure_depart % 100;
-        printf(" | %02d:%02d | ", heures, minutes);
+        printf(" - ");
+        if (heures < 10) {
+            printf("0");
+        }
+        printf("%d:", heures);
+        if (minutes < 10) {
+            printf("0");
+        }
+        printf("%d - ", minutes);
 
         if (tab[i].retard == -1) {
             printf("Supprime\n");
@@ -149,23 +153,99 @@ void affichage_infos_train(int num, Train tab[], int nbtrain)
 
     trier_voyageurs(tab[i].tab, tab[i].nbVoyageurs);
     printf("\nVoyageurs (%d)\n", tab[i].nbVoyageurs);
-    printf("Id | Nom | Voiture |\n");
+    printf("Id - Nom - Voiture - Prix_billet\n");
 
 
     for (int j = 0; j < tab[i].nbVoyageurs; j++) {
-        printf("%d | ", tab[i].tab[j].id);
+        printf("%d - ", tab[i].tab[j].id);
         if (tab[i].tab[j].nom[0] == '\0') {
             printf("Non renseigne");
-        } else {
+        }
+        else {
             printf("%s", tab[i].tab[j].nom);
         }
-        printf(" | %d \n", tab[i].tab[j].voiture);
-
+        printf(" - %d - ", tab[i].tab[j].voiture);
+        if (tab[i].tab[j].prix == -1) {
+            printf("Non renseigne\n");
+        } else {
+            printf("%.2f euros\n", tab[i].tab[j].prix);
+        }
     }
 }
-//q5
-void supr_voyageur(int numtrain, Train tab[], int nbtrain) {
-    case (){
 
+//q5
+void supr_ajouter_voyageur(int numtrain, Train tab[], int nbtrain) {
+    int action;
+    int id, voiture;
+    int i, j;
+    char nom[TAILLE_CHAMP];
+    double prix;
+
+    // Le main demande deja le numero. On cherche le train pour les deux actions.
+    i = 0;
+    while (i < nbtrain && tab[i].numTrain != numtrain) {
+        i++;
+    }
+    if (i == nbtrain) {
+        printf("Train introuvable.\n");
+        return;
+    }
+
+    printf("Taper 1 pour ajouter un voyageur\n");
+    printf("Taper 2 pour supprimer un voyageur\n");
+    scanf("%d", &action);
+    if ( action != 1 && action != 2) {
+        printf("Saisie incorrecte.\n");
+        return;
+    }
+
+    if (action == 1) {
+        if (tab[i].nbVoyageurs >= MAX_VOYAGEURS) {
+            printf("Train complet.\n");
+            return;
+        }
+
+        printf("Saisir un id, un nom, une voiture et un prix : ");
+        scanf("%d %s %d %lf", &id, nom, &voiture, &prix);
+
+        // Deux voyageurs du meme train doivent pouvoir etre distingues par leur id.
+        for (j = 0; j < tab[i].nbVoyageurs; j++) {
+            if (tab[i].tab[j].id == id) {
+                printf("Cet id existe deja dans ce train.\n");
+                return;
+            }
+        }
+
+        // Avec 3 voyageurs aux indices 0, 1 et 2, la prochaine place est l'indice 3.
+        j = tab[i].nbVoyageurs;
+        tab[i].tab[j].id = id;
+        strcpy(tab[i].tab[j].nom, nom);
+        tab[i].tab[j].voiture = voiture;
+        tab[i].tab[j].prix = prix;
+        tab[i].nbVoyageurs++;
+        printf("Voyageur ajoute.\n");
+    }
+    else if (action == 2) {
+        printf("Saisir un id de voyageur : ");
+        scanf("%d", &id)
+
+        j = 0;
+        while (j < tab[i].nbVoyageurs && tab[i].tab[j].id != id) {
+            j++;
+        }
+        if (j == tab[i].nbVoyageurs) {
+            printf("Voyageur introuvable.\n");
+            return;
+        }
+
+        while (j < tab[i].nbVoyageurs - 1) {
+            tab[i].tab[j] = tab[i].tab[j + 1];
+            j++;
+        }
+        tab[i].nbVoyageurs--;
+        printf("Voyageur supprime.\n");
+    }
+    else {
+        printf("Choix incorrect.\n");
     }
 }

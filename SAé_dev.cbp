@@ -31,6 +31,9 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Linker>
+			<Add option="-Wl,--stack,16777216" />
+		</Linker>
 		<Unit filename="en_voiture.c">
 			<Option compilerVar="CC" />
 		</Unit>

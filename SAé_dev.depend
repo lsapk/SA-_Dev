@@ -40,15 +40,32 @@
 	<stdlib.h>
 	"en_voiture.h"
 
-1797009828 c:\users\lsatt\desktop\iut lyon 1\saé\en_voiture.h
+1798304890 c:\users\lsatt\desktop\iut lyon 1\saé\en_voiture.h
 	<stdio.h>
 	"type.h"
 
-1797009828 c:\users\lsatt\desktop\iut lyon 1\saé\type.h
+1798303122 c:\users\lsatt\desktop\iut lyon 1\saé\type.h
 
-1797009828 source:c:\users\lsatt\desktop\iut lyon 1\saé\main.c
+1798305032 source:c:\users\lsatt\desktop\iut lyon 1\saé\main.c
+	<stdio.h>
+	<stdlib.h>
+	"en_voiture.h"
+
+1797603039 source:z:\prog_c\saé\sa-_dev-main\sa-_dev-main\main.c
 	<stdio.h>
 	<stdlib.h>
 	"type.h"
+	"en_voiture.h"
+
+1797600548 z:\prog_c\saé\sa-_dev-main\sa-_dev-main\type.h
+
+1797603428 z:\prog_c\saé\sa-_dev-main\sa-_dev-main\en_voiture.h
+	<stdio.h>
+	"type.h"
+
+1797603377 source:z:\prog_c\saé\sa-_dev-main\sa-_dev-main\en_voiture.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
 	"en_voiture.h"
 

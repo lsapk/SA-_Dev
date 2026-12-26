@@ -13,7 +13,6 @@ typedef struct{
  typedef struct {
     int numTrain, voie, retard, heure_depart;
     char type[TAILLE_CHAMP], destination[TAILLE_CHAMP];
-    /* Q3 - Nombre de places effectivement remplies dans ce train. */
     Voyageur tab[MAX_VOYAGEURS];
     int nbVoyageurs;
 }  Train;
